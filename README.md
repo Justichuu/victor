@@ -3,6 +3,9 @@
 Vector embedder skill. Treats meaning as geometry, and tells you when geometry
 is the wrong tool.
 
+It is for people and coding agents deciding whether a text job needs a model at
+all. The probe is one Node.js script and needs no packages.
+
 ```
 npm run try
 ```
@@ -14,6 +17,7 @@ left:    attribution for the lattice
 right:   credited as Skye Wood
 overlap: 0.0000   (shared tokens / max size)
 hashed:  0.4113   (cosine of 64-d hashed 3-grams)
+hashed is a vector. It is not a model. Near here means shared pieces.
 ```
 
 Zero shared words, and still related. That gap is the entire argument for
@@ -56,12 +60,15 @@ cosine no matter what you call the variable.
 .cursor/skills/victor/victor.mjs  the probe. No install, no model, stdlib only.
 .cursor/skills/victor/space.mjs   the real model (MiniLM), stamped. Optional install.
 tests/victor.test.js              four checks on the probe. npm test
-tests/space.test.js               four checks on the stamp. No model needed.
+tests/space.test.js               five checks on the stamp and zero vectors. No model needed.
 ```
 
 `victor.mjs` is a hashed bag of character 3-grams. It is vector shaped and it is
 not meaning. It exists so you can see cosine behave before you download 384
 dimensions of anything.
+
+The overlap score reads only the letters a to z and the digits 0 to 9, so text
+written only in another alphabet scores 0.0000.
 
 ## Sibling
 

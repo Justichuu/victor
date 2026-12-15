@@ -1,4 +1,4 @@
-// The wrapper's four promises, on two made-up spaces so no model or download is needed.
+// The wrapper's five promises, on two made-up spaces so no model or download is needed.
 // Space A reads a text as [length, vowels]; space B as [1, length, words], another size.
 
 const { test } = require('node:test');
@@ -44,7 +44,7 @@ test('a vector from another space with no text is refused', async () => {
 });
 
 test('a vector of length 0 has no direction: its cosine is U and refused, never 0', async () => {
-  // His words, 2 Nov 2026: "it's non directional. 7D. All d's." The empty text is space A's zero vector.
+  // Quoted from 2 Nov 2026: "it's non directional. 7D. All d's." The empty text is space A's zero vector.
   const { space } = await load();
   const a = await space('a', A);
   const [no, kiwi] = await a.embed(['', 'kiwi']);
