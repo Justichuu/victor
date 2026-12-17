@@ -15,6 +15,7 @@ Not checked says what was not, and the one thing that would settle it.
 
 ### Fixed
 
+- 2026-12-17: The hashed probe takes each 3-gram's sign from the hash's top bit. The low bit it used is the bucket's own parity when the size is even, so every sign was fixed and unrelated text scored high: the old README pair shares no 3-gram yet read 0.4113; it now reads -0.0387. `npm run try` and the README use a pair that does share pieces. [W] `npm test`, 10 passed.
 - 2026-12-14: The README and the top of `tests/space.test.js` count five checks in that file, not four. [R]
 - 2026-12-14: The README sample output includes the last line the probe prints. [R]
 - 2026-12-14: A test comment dates its quote without a pronoun. [R]

@@ -36,7 +36,8 @@ function hashEmbed(s) {
   const v = new Float64Array(DIM);
   for (const g of ngrams(s, 3)) {
     const h = fnv(g);
-    v[h % DIM] += (h & 1) === 0 ? 1 : -1;
+    // Sign from the top bit: with DIM even, the low bit is the bucket's own parity.
+    v[h % DIM] += h >>> 31 === 0 ? 1 : -1;
   }
   let norm = 0;
   for (let i = 0; i < DIM; i += 1) norm += v[i] * v[i];
