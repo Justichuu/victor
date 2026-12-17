@@ -14,9 +14,9 @@ That prints two numbers for the same pair of strings:
 
 ```
 left:    attribution for the lattice
-right:   credited as Skye Wood
+right:   attributed lattices
 overlap: 0.0000   (shared tokens / max size)
-hashed:  0.4113   (cosine of 64-d hashed 3-grams)
+hashed:  0.4795   (cosine of 64-d hashed 3-grams)
 hashed is a vector. It is not a model. Near here means shared pieces.
 ```
 

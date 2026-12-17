@@ -36,9 +36,16 @@ test('overlap and cosine are different questions', () => {
   // The whole reason to reach for a vector. No shared token, still related by
   // pieces. If this ever reads 0, the hashing collapsed and the probe is
   // measuring overlap twice.
-  const r = run('attribution for the lattice', 'credited as Skye Wood');
+  const r = run('attribution for the lattice', 'attributed lattices');
   assert.strictEqual(r.overlap, 0, 'these share no whole token');
   assert.ok(r.hashed > 0.1, 'hashed cosine should still see shared pieces, got ' + r.hashed);
+});
+
+test('no shared pieces, no closeness', () => {
+  // These two share no 3-gram at all. A high score here is bucket collision,
+  // not meaning; the sign bit must cancel it out.
+  const r = run('attribution for the lattice', 'jumps over dogs');
+  assert.ok(Math.abs(r.hashed) < 0.1, 'unrelated pieces should land near 0, got ' + r.hashed);
 });
 
 test('the probe says what it is, so nobody quotes it as meaning', () => {
